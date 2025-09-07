@@ -235,6 +235,10 @@
             margin-top: 10px;
         }
 
+        .highlight {
+            color: #b08b56;
+        }
+
         /* Responsive */
         @media (max-width: 768px) {
             .header-content {
@@ -293,7 +297,8 @@
         <div class="container">
             <div class="hero-content">
                 <div class="hero-text">
-                    <h1 data-text="heroTitle">Wien entdecken – wie im Kaffeehaus: entspannt, genussvoll, zeitlos.</h1>
+                    <h1 data-text="heroTitle">Wien entdecken – <span class="highlight">wie im Kaffeehaus</span>:
+                        entspannt, genussvoll, zeitlos.</h1>
                     <p data-text="heroText">Unsere Walking Tours starten, wenn alle bereit sind. Keine Eile, kein Stress
                         – Wien erlebt man nicht im Laufschritt, sondern Schritt für Schritt.</p>
                     <a href="#booking" class="cta-button" data-text="ctaButton">Jetzt buchen</a>
@@ -371,7 +376,7 @@
                 nav1: 'Touren',
                 nav2: 'Buchen',
                 nav3: 'Kontakt',
-                heroTitle: 'Wien entdecken – wie im Kaffeehaus: entspannt, genussvoll, zeitlos.',
+                heroTitle: 'Wien entdecken – <span class="highlight">wie im Kaffeehaus</span>: entspannt, genussvoll, zeitlos.',
                 heroText: 'Unsere Walking Tours starten, wenn alle bereit sind. Keine Eile, kein Stress – Wien erlebt man nicht im Laufschritt, sondern Schritt für Schritt.',
                 ctaButton: 'Jetzt buchen',
                 aboutTitle: 'Über uns',
@@ -399,7 +404,7 @@
                 nav1: 'Tours',
                 nav2: 'Booking',
                 nav3: 'Contact',
-                heroTitle: 'Discover Vienna – like in a coffee house: relaxed, delightful, timeless.',
+                heroTitle: 'Discover Vienna – <span class="highlight">like in a coffee house</span>: relaxed, delightful, timeless.',
                 heroText: 'Our walking tours start when everyone is ready. No rush, no stress – Vienna is best enjoyed step by step.',
                 ctaButton: 'Book now',
                 aboutTitle: 'About us',
@@ -427,7 +432,7 @@
                 nav1: 'Rutas',
                 nav2: 'Reserva',
                 nav3: 'Contacto',
-                heroTitle: 'Descubre Viena – como en una cafetería: relajado, delicioso, sin prisas.',
+                heroTitle: 'Descubre Viena – <span class="highlight">como en una cafetería</span>: relajado, delicioso, sin prisas.',
                 heroText: 'Nuestras rutas comienzan cuando todos están listos. Sin prisa, sin estrés – Viena se vive paso a paso.',
                 ctaButton: 'Reserva ahora',
                 aboutTitle: 'Sobre nosotros',
@@ -455,7 +460,7 @@
                 nav1: 'Tour',
                 nav2: 'Prenota',
                 nav3: 'Contatti',
-                heroTitle: 'Scopri Vienna – come in un caffè: rilassato, piacevole, senza tempo.',
+                heroTitle: 'Scopri Vienna – <span class="highlight">come in un caffè</span>: rilassato, piacevole, senza tempo.',
                 heroText: 'I nostri tour iniziano quando tutti sono pronti. Niente fretta, niente stress – Vienna si vive passo dopo passo.',
                 ctaButton: 'Prenota ora',
                 aboutTitle: 'Chi siamo',
@@ -496,7 +501,12 @@
             document.querySelectorAll('[data-text]').forEach(element => {
                 const key = element.getAttribute('data-text');
                 if (texts[key]) {
-                    element.textContent = texts[key];
+                    // Use innerHTML for heroTitle to allow HTML tags, textContent for others
+                    if (key === 'heroTitle') {
+                        element.innerHTML = texts[key];
+                    } else {
+                        element.textContent = texts[key];
+                    }
                 }
             });
 
