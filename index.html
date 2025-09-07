@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vienna Strolls - Entspannte Stadtführungen</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+            background-color: #fdf9f3;
+            color: #3b2f2f;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: #fdf9f3;
+            border-bottom: 2px solid #e0d6c8;
+            padding: 20px 0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #5b4636;
+            font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+        }
+
+        .nav-and-lang {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #3b2f2f;
+            font-size: 16px;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #b08b56;
+        }
+
+        .language-switcher {
+            display: flex;
+            gap: 5px;
+        }
+
+        .lang-btn {
+            width: 35px;
+            height: 25px;
+            border: 1px solid #e0d6c8;
+            background: white;
+            cursor: pointer;
+            font-size: 14px;
+            border-radius: 3px;
+            transition: all 0.2s ease;
+        }
+
+        .lang-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .lang-btn.active {
+            border: 2px solid #b08b56;
+            background: #fcf7ef;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 60px 0;
+            background-color: #fdf9f3;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 42px;
+            color: #3b2f2f;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-text p {
+            font-size: 18px;
+            color: #5b4636;
+            margin-bottom: 30px;
+        }
+
+        .cta-button {
+            background-color: #b08b56;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: background-color 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background-color: #a17949;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Sections */
+        .section {
+            padding: 60px 0;
+        }
+
+        .section.alt {
+            background-color: #fcf7ef;
+        }
+
+        .section h2 {
+            font-size: 32px;
+            color: #3b2f2f;
+            margin-bottom: 25px;
+            font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+        }
+
+        .section p {
+            font-size: 18px;
+            color: #5b4636;
+            max-width: 800px;
+        }
+
+        .meeting-info {
+            margin-top: 20px;
+            font-style: italic;
+            color: #7a6a58;
+        }
+
+        /* Tours Grid */
+        .tours-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .tour-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e0d6c8;
+        }
+
+        .tour-card h3 {
+            font-size: 22px;
+            color: #3b2f2f;
+            margin-bottom: 15px;
+            font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+        }
+
+        .tour-card p {
+            color: #5b4636;
+            margin-bottom: 15px;
+        }
+
+        .tour-note {
+            font-style: italic;
+            color: #7a6a58;
+            font-size: 14px;
+        }
+
+        /* Booking Section */
+        .booking {
+            text-align: center;
+        }
+
+        .booking p {
+            margin: 0 auto 30px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #fdf9f3;
+            border-top: 2px solid #e0d6c8;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .footer-text {
+            color: #7a6a58;
+            font-size: 14px;
+        }
+
+        .footer-motto {
+            font-style: italic;
+            margin-top: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .nav-and-lang {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 32px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">Vienna Strolls</div>
+                <div class="nav-and-lang">
+                    <nav>
+                        <ul>
+                            <li><a href="#about" data-text="nav0">Über uns</a></li>
+                            <li><a href="#tours" data-text="nav1">Touren</a></li>
+                            <li><a href="#booking" data-text="nav2">Buchen</a></li>
+                            <li><a href="#contact" data-text="nav3">Kontakt</a></li>
+                        </ul>
+                    </nav>
+                    <div class="language-switcher">
+                        <button class="lang-btn active" onclick="switchLanguage('de')" title="Deutsch">🇩🇪</button>
+                        <button class="lang-btn" onclick="switchLanguage('en')" title="English">🇬🇧</button>
+                        <button class="lang-btn" onclick="switchLanguage('es')" title="Español">🇪🇸</button>
+                        <button class="lang-btn" onclick="switchLanguage('it')" title="Italiano">🇮🇹</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 data-text="heroTitle">Wien entdecken – wie im Kaffeehaus: entspannt, genussvoll, zeitlos.</h1>
+                    <p data-text="heroText">Unsere Walking Tours starten, wenn alle bereit sind. Keine Eile, kein Stress
+                        – Wien erlebt man nicht im Laufschritt, sondern Schritt für Schritt.</p>
+                    <a href="#booking" class="cta-button" data-text="ctaButton">Jetzt buchen</a>
+                </div>
+                <div class="hero-image">
+                    <img src="https://images.unsplash.com/photo-1516550893923-42d28e5677af?w=500&h=400&fit=crop&crop=center"
+                        alt="Wiener Kaffeehaus">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section alt">
+        <div class="container">
+            <h2 data-text="aboutTitle">Über uns</h2>
+            <p data-text="aboutText">In Wien glauben wir an Genuss. Unsere Touren sind wie ein guter Kaffee: sie
+                entfalten ihr Aroma in Ruhe. Deswegen musst du dir keine Sorgen machen, wenn du nicht punktgenau
+                erscheinst – wir starten gemeinsam, sobald die Runde komplett ist.</p>
+            <p class="meeting-info" data-text="meetingInfo">Treffpunkt 10 Uhr – Wiener Zeit (10:05 bis 10:15).</p>
+        </div>
+    </section>
+
+    <section id="tours" class="section">
+        <div class="container">
+            <h2 data-text="toursTitle">Unsere Touren</h2>
+            <div class="tours-grid">
+                <div class="tour-card">
+                    <h3 data-text="tour1Title">Klassische Wien-Tour</h3>
+                    <p data-text="tour1Text">Altstadt, Hofburg, Stephansdom – ein Spaziergang durch die Geschichte, mit
+                        Zeit zum Staunen.</p>
+                    <div class="tour-note" data-text="tour1Note">Falls du dich von einer Torte ablenken lässt – wir
+                        holen dich später ab.</div>
+                </div>
+                <div class="tour-card">
+                    <h3 data-text="tour2Title">Kaffeehaus-Tour</h3>
+                    <p data-text="tour2Text">Melange, Apfelstrudel, Geschichten der Kaffeehauskultur – eine Tour, bei
+                        der Pausen genauso wichtig sind wie der Weg.</p>
+                    <div class="tour-note" data-text="tour2Note">Start zwischen 10:05 und 10:15 Uhr – Zeit für einen
+                        Espresso davor.</div>
+                </div>
+                <div class="tour-card">
+                    <h3 data-text="tour3Title">Geheimes Wien</h3>
+                    <p data-text="tour3Text">Kleine Gassen, versteckte Innenhöfe, Street Art – für alle, die Wien
+                        abseits der Hauptstraßen entdecken möchten.</p>
+                    <div class="tour-note" data-text="tour3Note">Unsere Touren dauern so lange, wie es dauert. Wien
+                        lässt sich nicht hetzen.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="booking" class="section alt booking">
+        <div class="container">
+            <h2 data-text="bookingTitle">Buchung</h2>
+            <p data-text="bookingText">Wähle deine Tour, dein Datum und genieße Wien. Wir starten flexibel – so wie es
+                sich für eine Stadt des Genusses gehört.</p>
+            <button class="cta-button" onclick="sendBookingEmail()" data-text="bookingButton">Zur Buchung</button>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-text">
+                © 2025 Vienna Strolls<br>
+                <div class="footer-motto" data-text="footerMotto">Pünktlichkeit ist eine Tugend – aber Genuss ist
+                    wichtiger.</div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const translations = {
+            de: {
+                nav0: 'Über uns',
+                nav1: 'Touren',
+                nav2: 'Buchen',
+                nav3: 'Kontakt',
+                heroTitle: 'Wien entdecken – wie im Kaffeehaus: entspannt, genussvoll, zeitlos.',
+                heroText: 'Unsere Walking Tours starten, wenn alle bereit sind. Keine Eile, kein Stress – Wien erlebt man nicht im Laufschritt, sondern Schritt für Schritt.',
+                ctaButton: 'Jetzt buchen',
+                aboutTitle: 'Über uns',
+                aboutText: 'In Wien glauben wir an Genuss. Unsere Touren sind wie ein guter Kaffee: sie entfalten ihr Aroma in Ruhe. Deswegen musst du dir keine Sorgen machen, wenn du nicht punktgenau erscheinst – wir starten gemeinsam, sobald die Runde komplett ist.',
+                meetingInfo: 'Treffpunkt 10 Uhr – Wiener Zeit (10:05 bis 10:15).',
+                toursTitle: 'Unsere Touren',
+                tour1Title: 'Klassische Wien-Tour',
+                tour1Text: 'Altstadt, Hofburg, Stephansdom – ein Spaziergang durch die Geschichte, mit Zeit zum Staunen.',
+                tour1Note: 'Falls du dich von einer Torte ablenken lässt – wir holen dich später ab.',
+                tour2Title: 'Kaffeehaus-Tour',
+                tour2Text: 'Melange, Apfelstrudel, Geschichten der Kaffeehauskultur – eine Tour, bei der Pausen genauso wichtig sind wie der Weg.',
+                tour2Note: 'Start zwischen 10:05 und 10:15 Uhr – Zeit für einen Espresso davor.',
+                tour3Title: 'Geheimes Wien',
+                tour3Text: 'Kleine Gassen, versteckte Innenhöfe, Street Art – für alle, die Wien abseits der Hauptstraßen entdecken möchten.',
+                tour3Note: 'Unsere Touren dauern so lange, wie es dauert. Wien lässt sich nicht hetzen.',
+                bookingTitle: 'Buchung',
+                bookingText: 'Wähle deine Tour, dein Datum und genieße Wien. Wir starten flexibel – so wie es sich für eine Stadt des Genusses gehört.',
+                bookingButton: 'Zur Buchung',
+                footerMotto: 'Pünktlichkeit ist eine Tugend – aber Genuss ist wichtiger.',
+                emailSubject: 'Buchungsanfrage Vienna Strolls',
+                emailBody: 'Hallo Vienna Strolls Team,\n\nich möchte gerne eine Tour buchen.\n\nMeine Wunschdaten:\nTour: [Bitte gewünschte Tour eintragen]\nDatum: [Bitte Wunschdatum eintragen]\nAnzahl Personen: [Bitte Anzahl eintragen]\n\nVielen Dank!\n\nMit freundlichen Grüßen'
+            },
+            en: {
+                nav0: 'About',
+                nav1: 'Tours',
+                nav2: 'Booking',
+                nav3: 'Contact',
+                heroTitle: 'Discover Vienna – like in a coffee house: relaxed, delightful, timeless.',
+                heroText: 'Our walking tours start when everyone is ready. No rush, no stress – Vienna is best enjoyed step by step.',
+                ctaButton: 'Book now',
+                aboutTitle: 'About us',
+                aboutText: 'In Vienna we believe in enjoyment. Our tours are like a good coffee: they unfold their aroma slowly. Don\'t worry if you\'re not perfectly on time – we start together when everyone has arrived.',
+                meetingInfo: 'Meeting point 10 am – Viennese time (10:05 to 10:15).',
+                toursTitle: 'Our Tours',
+                tour1Title: 'Classic Vienna Tour',
+                tour1Text: 'Old Town, Hofburg, St. Stephen\'s Cathedral – a walk through history with time to marvel.',
+                tour1Note: 'If you get distracted by a cake – we\'ll catch up later.',
+                tour2Title: 'Coffee House Tour',
+                tour2Text: 'Melange, apple strudel, stories of coffeehouse culture – a tour where pauses are as important as the path.',
+                tour2Note: 'Start between 10:05 and 10:15 – time for an espresso before.',
+                tour3Title: 'Secret Vienna',
+                tour3Text: 'Small alleys, hidden courtyards, street art – for everyone who wants to explore Vienna off the main roads.',
+                tour3Note: 'Our tours take as long as they take. Vienna cannot be rushed.',
+                bookingTitle: 'Booking',
+                bookingText: 'Choose your tour, your date and enjoy Vienna. We start flexibly – as it should be in a city of pleasure.',
+                bookingButton: 'Book now',
+                footerMotto: 'Punctuality is a virtue – but enjoyment is more important.',
+                emailSubject: 'Booking Request Vienna Strolls',
+                emailBody: 'Hello Vienna Strolls Team,\n\nI would like to book a tour.\n\nMy preferred details:\nTour: [Please enter desired tour]\nDate: [Please enter preferred date]\nNumber of people: [Please enter number]\n\nThank you!\n\nBest regards'
+            },
+            es: {
+                nav0: 'Sobre nosotros',
+                nav1: 'Rutas',
+                nav2: 'Reserva',
+                nav3: 'Contacto',
+                heroTitle: 'Descubre Viena – como en una cafetería: relajado, delicioso, sin prisas.',
+                heroText: 'Nuestras rutas comienzan cuando todos están listos. Sin prisa, sin estrés – Viena se vive paso a paso.',
+                ctaButton: 'Reserva ahora',
+                aboutTitle: 'Sobre nosotros',
+                aboutText: 'En Viena creemos en el disfrute. Nuestras rutas son como un buen café: su aroma se despliega con calma. No te preocupes si no llegas puntual – empezamos cuando todos estén listos.',
+                meetingInfo: 'Punto de encuentro 10:00 – Hora vienesa (10:05 a 10:15).',
+                toursTitle: 'Nuestras rutas',
+                tour1Title: 'Ruta clásica de Viena',
+                tour1Text: 'Casco antiguo, Hofburg, Catedral de San Esteban – un paseo por la historia con tiempo para admirar.',
+                tour1Note: 'Si te distraes con una tarta – te alcanzamos después.',
+                tour2Title: 'Ruta de cafeterías',
+                tour2Text: 'Melange, strudel de manzana, historias de la cultura cafetera – una ruta donde las pausas son tan importantes como el camino.',
+                tour2Note: 'Inicio entre 10:05 y 10:15 – tiempo para un café antes.',
+                tour3Title: 'Viena secreta',
+                tour3Text: 'Callejones pequeños, patios escondidos, arte callejero – para quienes quieran descubrir Viena fuera de las calles principales.',
+                tour3Note: 'Nuestras rutas duran lo que duren. Viena no se apresura.',
+                bookingTitle: 'Reserva',
+                bookingText: 'Elige tu ruta, tu fecha y disfruta Viena. Empezamos con flexibilidad – como corresponde en una ciudad de placer.',
+                bookingButton: 'Reserva',
+                footerMotto: 'La puntualidad es una virtud – pero el disfrute es más importante.',
+                emailSubject: 'Solicitud de Reserva Vienna Strolls',
+                emailBody: 'Hola equipo de Vienna Strolls,\n\nMe gustaría reservar una ruta.\n\nMis preferencias:\nRuta: [Por favor indicar ruta deseada]\nFecha: [Por favor indicar fecha preferida]\nNúmero de personas: [Por favor indicar número]\n\n¡Gracias!\n\nSaludos cordiales'
+            },
+            it: {
+                nav0: 'Chi siamo',
+                nav1: 'Tour',
+                nav2: 'Prenota',
+                nav3: 'Contatti',
+                heroTitle: 'Scopri Vienna – come in un caffè: rilassato, piacevole, senza tempo.',
+                heroText: 'I nostri tour iniziano quando tutti sono pronti. Niente fretta, niente stress – Vienna si vive passo dopo passo.',
+                ctaButton: 'Prenota ora',
+                aboutTitle: 'Chi siamo',
+                aboutText: 'A Vienna crediamo nel piacere. I nostri tour sono come un buon caffè: sprigionano il loro aroma con calma. Non ti preoccupare se non arrivi puntuale – partiamo tutti insieme.',
+                meetingInfo: 'Punto di ritrovo ore 10:00 – Ora viennese (10:05 – 10:15).',
+                toursTitle: 'I nostri tour',
+                tour1Title: 'Tour classico di Vienna',
+                tour1Text: 'Centro storico, Hofburg, Duomo di Santo Stefano – una passeggiata nella storia con tempo per stupirsi.',
+                tour1Note: 'Se ti distrai con una torta – ti riprendiamo dopo.',
+                tour2Title: 'Tour dei caffè',
+                tour2Text: 'Melange, strudel di mele, storie della cultura dei caffè – un tour dove le pause sono importanti quanto il cammino.',
+                tour2Note: 'Partenza tra le 10:05 e le 10:15 – tempo per un espresso prima.',
+                tour3Title: 'Vienna segreta',
+                tour3Text: 'Vicoli, cortili nascosti, street art – per chi vuole scoprire Vienna lontano dalle vie principali.',
+                tour3Note: 'I nostri tour durano quanto devono. Vienna non si fa mettere fretta.',
+                bookingTitle: 'Prenotazione',
+                bookingText: 'Scegli il tuo tour, la tua data e goditi Vienna. Partiamo con flessibilità – come si addice a una città di piacere.',
+                bookingButton: 'Prenota',
+                footerMotto: 'La puntualità è una virtù – ma il piacere è più importante.',
+                emailSubject: 'Richiesta Prenotazione Vienna Strolls',
+                emailBody: 'Ciao team Vienna Strolls,\n\nVorrei prenotare un tour.\n\nLe mie preferenze:\nTour: [Inserire tour desiderato]\nData: [Inserire data preferita]\nNumero di persone: [Inserire numero]\n\nGrazie!\n\nCordiali saluti'
+            }
+        };
+
+        let currentLanguage = 'de';
+
+        function switchLanguage(lang) {
+            currentLanguage = lang;
+
+            // Remove active class from all buttons
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+
+            // Add active class to clicked button
+            event.target.classList.add('active');
+
+            // Update all text elements
+            const texts = translations[lang];
+            document.querySelectorAll('[data-text]').forEach(element => {
+                const key = element.getAttribute('data-text');
+                if (texts[key]) {
+                    element.textContent = texts[key];
+                }
+            });
+
+            // Update HTML lang attribute
+            document.documentElement.lang = lang;
+        }
+
+        function sendBookingEmail() {
+            const texts = translations[currentLanguage];
+            const subject = encodeURIComponent(texts.emailSubject);
+            const body = encodeURIComponent(texts.emailBody);
+            const email = 'booking@viennastrolls.com';
+
+            window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+        }
+    </script>
+</body>
+
+</html>
